@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafael Raja Ebook Factory - Maritime Knowledge Industry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A1929;
+            color: #fff;
+        }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .industrial-panel {
+            background: #1F2937;
+            border: 1px solid #4B5563;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .command-button {
+            background: #1E3A8A;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #3F51B5;
+            transition: all 0.2s;
+        }
+        .command-button:hover {
+            background: #1E40AF;
+            border-color: #F59E0B;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .grid-bg {
+            background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .glow-gold {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+        }
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            color: #9CA3AF;
+        }
+        .nav-link:hover, .nav-link.active {
+            background: #1E3A8A;
+            color: #F59E0B;
+            border: 1px solid #F59E0B;
+        }
+        #mobileMenu {
+            display: none;
+        }
+        #mobileMenu.show {
+            display: block;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-[#0A1929] text-white">
+
+<!-- Navbar -->
+<nav class="bg-[#0A1929] border-b border-[#374151] sticky top-0 z-50 backdrop-blur-sm bg-opacity-95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <a href="#" onclick="showPage('home')" class="flex items-center space-x-3 group">
+                <div class="bg-gradient-to-br from-[#F59E0B] to-[#D97706] p-2 rounded-lg">
+                    <svg class="w-6 h-6 text-[#0A1929]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-white font-bold text-lg leading-tight">RAFAEL EBOOK FACTORY</span>
+                    <span class="text-[#F59E0B] text-xs font-mono">Maritime Knowledge Industry</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-1">
+                <a href="#" onclick="showPage('home')" class="nav-link" data-page="home">Home</a>
+                <a href="#" onclick="showPage('kitab')" class="nav-link" data-page="kitab">Kitab Pabrik</a>
+                <a href="#" onclick="showPage('produksi')" class="nav-link" data-page="produksi">Produksi</a>
+                <a href="#" onclick="showPage('ai')" class="nav-link" data-page="ai">AI Command</a>
+                <a href="#" onclick="showPage('produk')" class="nav-link" data-page="produk">Produk</a>
+                <a href="#" onclick="showPage('academy')" class="nav-link" data-page="academy">Academy</a>
+                <a href="#" onclick="showPage('tentang')" class="nav-link" data-page="tentang">Tentang</a>
+            </div>
+
+            <button onclick="toggleMobile()" class="md:hidden p-2 rounded-lg text-[#9CA3AF] hover:text-white hover:bg-[#1E3A8A]">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="md:hidden pb-4 space-y-1">
+            <a href="#" onclick="showPage('home')" class="block nav-link" data-page="home">Home</a>
+            <a href="#" onclick="showPage('kitab')" class="block nav-link" data-page="kitab">Kitab Pabrik</a>
+            <a href="#" onclick="showPage('produksi')" class="block nav-link" data-page="produksi">Produksi</a>
+            <a href="#" onclick="showPage('ai')" class="block nav-link" data-page="ai">AI Command</a>
+            <a href="#" onclick="showPage('produk')" class="block nav-link" data-page="produk">Produk</a>
+            <a href="#" onclick="showPage('academy')" class="block nav-link" data-page="academy">Academy</a>
+            <a href="#" onclick="showPage('tentang')" class="block nav-link" data-page="tentang">Tentang</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+    <!-- Hero -->
+    <section class="relative bg-gradient-to-br from-[#0A1929] via-[#1E2937] to-[#111827] py-20 overflow-hidden">
+        <div class="absolute inset-0 grid-bg opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center space-y-6">
+                <div class="inline-flex items-center space-x-3 bg-[#1E2937] border border-[#F59E0B] px-6 py-2 rounded-full">
+                    <span class="text-[#F59E0B] font-semibold text-sm">MARITIME KNOWLEDGE INDUSTRY</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-bold text-white">
+                    RAFAEL RAJA<br />
+                    <span class="text-[#F59E0B]">EBOOK FACTORY</span>
+                </h1>
+                
+                <p class="text-xl text-[#9CA3AF] max-w-3xl mx-auto">
+                    Maritime Knowledge Industry · AI Production System · Global Portal
+                </p>
+                
+                <p class="text-[#6B7280] max-w-2xl mx-auto">
+                    Sistem baku untuk memproduksi ebook maritim yang strategis, emosional, realistis, dan layak jual. 
+                    Digunakan oleh seluruh AI dalam ekosistem Rafael sebagai pabrik intelektual maritim.
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <button onclick="showPage('kitab')" class="command-button glow-gold">
+                        Buka Kitab Pabrik
+                    </button>
+                    <button onclick="showPage('ai')" class="command-button">
+                        AI Command Center
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="industrial-panel text-center">
+                <div class="text-3xl font-bold text-white">6</div>
+                <div class="text-[#9CA3AF] text-sm mt-1">SOP Modules</div>
+            </div>
+            <div class="industrial-panel text-center">
+                <div class="text-3xl font-bold text-white">50+</div>
+                <div class="text-[#9CA3AF] text-sm mt-1">AI Prompts</div>
+            </div>
+            <div class="industrial-panel text-center">
+                <div class="text-3xl font-bold text-white">12</div>
+                <div class="text-[#9CA3AF] text-sm mt-1">Ebooks Produced</div>
+            </div>
+            <div class="industrial-panel text-center">
+                <div class="text-3xl font-bold text-white">8</div>
+                <div class="text-[#9CA3AF] text-sm mt-1">Academy Modules</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Principles -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+        <div class="bg-gradient-to-br from-[#1E2937] to-[#111827] border border-[#F59E0B] rounded-2xl p-8">
+            <h2 class="text-2xl font-bold text-[#F59E0B] mb-6 text-center">Core Production Principles</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="bg-[#1E3A8A] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-3xl">🔒</span>
+                    </div>
+                    <h4 class="font-semibold text-white mb-2">Roh Konten Terkunci</h4>
+                    <p class="text-[#9CA3AF] text-sm">Fokus maritim tidak bergeser</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-[#1E3A8A] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-3xl">⚓</span>
+                    </div>
+                    <h4 class="font-semibold text-white mb-2">Realita Industri</h4>
+                    <p class="text-[#9CA3AF] text-sm">Logis, faktual, praktis</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-[#1E3A8A] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-3xl">⚙️</span>
+                    </div>
+                    <h4 class="font-semibold text-white mb-2">AI Redaksi Pro</h4>
+                    <p class="text-[#9CA3AF] text-sm">Sistem kerja seperti tim editorial</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-[#1E3A8A] w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-3xl">🌍</span>
+                    </div>
+                    <h4 class="font-semibold text-white mb-2">Global Saleable</h4>
+                    <p class="text-[#9CA3AF] text-sm">Evergreen & layak jual</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- KITAB PABRIK PAGE -->
+<div id="kitab" class="page py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">KITAB PABRIK</h1>
+            <p class="text-xl text-[#9CA3AF]">Master SOP - Dokumentasi Sistem Produksi Ebook</p>
+        </div>
+
+        <!-- Overview -->
+        <div class="industrial-panel mb-8">
+            <h2 class="text-2xl font-bold text-[#F59E0B] mb-4">🧠 Rafael Maritime Knowledge Production System</h2>
+            <p class="text-[#9CA3AF] mb-4">
+                Sistem baku untuk memproduksi ebook maritim yang strategis, emosional, realistis, dan layak jual. 
+                Digunakan oleh seluruh AI dalam ekosistem Rafael sebagai pabrik intelektual maritim.
+            </p>
+            <ul class="space-y-2 text-[#9CA3AF]">
+                <li>🔒 Roh konten terkunci</li>
+                <li>⚓ Tidak keluar realita industri</li>
+                <li>⚙️ AI bekerja seperti tim redaksi profesional</li>
+                <li>🌍 Global, saleable, evergreen</li>
+            </ul>
+        </div>
+
+        <!-- Mode Produksi -->
+        <div class="bg-gradient-to-br from-red-900/30 to-red-950/30 border border-red-500/50 rounded-xl p-6 mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-2xl font-bold text-red-400">🔒 MODE PRODUKSI WAJIB</h2>
+                <button onclick="copyText('modeProduksi')" class="bg-red-800 hover:bg-red-700 px-4 py-2 rounded-lg transition-colors text-sm">
+                    Copy Prompt
+                </button>
+            </div>
+            <div class="bg-black/40 rounded-lg p-4 font-mono text-sm text-[#9CA3AF] whitespace-pre-wrap overflow-x-auto" id="modeProduksi">KAMU MASUK MODE PRODUKSI:
+RAFAEL RAJA EBOOK FACTORY – MARITIME KNOWLEDGE INDUSTRY
+
+WAJIB:
+- Fokus pelaut dan maritime ecosystem
+- Bahasa utama Indonesia
+- Cerita dan studi kasus harus LOGIS secara industri maritim
+- Lulusan sekolah pelayaran secara normal → taruna → cadet → officer/engineer
+- DILARANG membuat narasi "lulusan pelayaran jadi AB/Oiler bertahun-tahun"
+- Hormati sistem sertifikasi, regulasi, dan jenjang jabatan
+
+FORMAT BAB WAJIB
+
+Tulis BAB X: "……"
+
+Setiap bab WAJIB memiliki:
+1. Opening kuat berbasis realita pelaut
+2. Studi kasus / ilustrasi lapangan
+3. Penjelasan inti (konsep / sistem / framework)
+4. Panduan praktis (langkah konkret)
+5. Ringkasan bab + jembatan bab berikutnya</div>
+        </div>
+
+        <!-- Steps Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="industrial-panel">
+                <span class="status-badge bg-green-600 text-white mb-4">✓ Published</span>
+                <h3 class="text-xl font-bold text-white mb-2">Maritime Career Roadmap</h3>
+                <p class="text-[#9CA3AF] text-sm mb-3">Panduan Lengkap Karier Pelaut Modern</p>
+                <div class="text-[#F59E0B] text-sm">12 Chapters • Career Development</div>
+            </div>
+
+            <div class="industrial-panel">
+                <span class="status-badge bg-green-600 text-white mb-4">✓ Published</span>
+                <h3 class="text-xl font-bold text-white mb-2">Officer Leadership System</h3>
+                <p class="text-[#9CA3AF] text-sm mb-3">Membangun Kepemimpinan di Kapal</p>
+                <div class="text-[#F59E0B] text-sm">10 Chapters • Leadership</div>
+            </div>
+
+            <div class="industrial-panel">
+                <span class="status-badge bg-[#F59E0B] text-[#0A1929] mb-4">⚙ In Progress</span>
+                <h3 class="text-xl font-bold text-white mb-2">Maritime Financial Freedom</h3>
+                <p class="text-[#9CA3AF] text-sm mb-3">Strategi Keuangan untuk Pelaut</p>
+                <div class="text-[#F59E0B] text-sm">8 Chapters • Finance</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ACADEMY PAGE -->
+<div id="academy" class="page py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">MARITIME 5.0 ACADEMY</h1>
+            <p class="text-xl text-[#9CA3AF]">Platform Pembelajaran Komprehensif</p>
+        </div>
+
+        <div class="industrial-panel mb-8">
+            <h2 class="text-2xl font-bold text-[#F59E0B] mb-4">🚀 Visi Academy</h2>
+            <div class="space-y-3 text-[#9CA3AF]">
+                <p>• Platform pembelajaran maritim berbasis ebook, modul interaktif, dan mentoring</p>
+                <p>• Menghubungkan pelaut dengan knowledge dan skill yang relevan di era Maritime 5.0</p>
+                <p>• Sistem learning path yang terstruktur dari junior hingga senior level</p>
+                <p>• Community of maritime professionals yang saling support</p>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="industrial-panel border-[#F59E0B] glow-gold">
+                <span class="status-badge bg-[#F59E0B] text-[#0A1929] mb-4">⚡ Current</span>
+                <h3 class="text-sm font-bold text-[#F59E0B] mb-2">Phase 1</h3>
+                <h4 class="text-lg font-bold text-white mb-3">Ebook Foundation</h4>
+                <p class="text-[#9CA3AF] text-sm">Produksi ebook berkualitas sebagai fondasi content library</p>
+            </div>
+
+            <div class="industrial-panel">
+                <span class="status-badge bg-blue-600 text-white mb-4">📋 Planned</span>
+                <h3 class="text-sm font-bold text-[#F59E0B] mb-2">Phase 2</h3>
+                <h4 class="text-lg font-bold text-white mb-3">Interactive Modules</h4>
+                <p class="text-[#9CA3AF] text-sm">Pengembangan modul interaktif dengan video, quiz, dan exercises</p>
+            </div>
+
+            <div class="industrial-panel">
+                <span class="status-badge bg-blue-600 text-white mb-4">📋 Planned</span>
+                <h3 class="text-sm font-bold text-[#F59E0B] mb-2">Phase 3</h3>
+                <h4 class="text-lg font-bold text-white mb-3">Live Academy</h4>
+                <p class="text-[#9CA3AF] text-sm">Platform pembelajaran lengkap dengan kelas live dan mentoring</p>
+            </div>
+
+            <div class="industrial-panel">
+                <span class="status-badge bg-[#4B5563] text-[#9CA3AF] mb-4">🔮 Future</span>
+                <h3 class="text-sm font-bold text-[#F59E0B] mb-2">Phase 4</h3>
+                <h4 class="text-lg font-bold text-white mb-3">Maritime 5.0 Ecosystem</h4>
+                <p class="text-[#9CA3AF] text-sm">Ekosistem lengkap untuk career development pelaut modern</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TENTANG PAGE -->
+<div id="tentang" class="page py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">RAFAEL SUKIRNO, CE</h1>
+            <p class="text-xl text-[#9CA3AF]">Building Maritime Knowledge Industry for Global Impact</p>
+        </div>
+
+        <div class="industrial-panel mb-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center space-y-6 md:space-y-0 md:space-x-8">
+                <div class="bg-gradient-to-br from-[#F59E0B] to-[#D97706] w-32 h-32 rounded-2xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-16 h-16 text-[#0A1929]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-3xl font-bold text-white mb-2">Rafael Sukirno, CE</h2>
+                    <p class="text-[#F59E0B] font-semibold text-lg mb-4">Founder & Chief Executive - Rafael Raja Ebook Factory</p>
+                    <p class="text-[#9CA3AF]">
+                        Chief Executive Officer dari Rafael Raja Ebook Factory, memimpin produksi ebook maritim 
+                        berkualitas global dengan sistem AI-powered yang terstruktur. Berfokus pada pembangunan 
+                        Maritime Knowledge Industry untuk memberdayakan pelaut Indonesia.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="industrial-panel mb-8">
+            <h2 class="text-2xl font-bold text-[#F59E0B] mb-4">Visi Jangka Panjang</h2>
+            <p class="text-[#9CA3AF] leading-relaxed">
+                Membangun ekosistem knowledge industry maritim yang menghubungkan ebook, academy, 
+                dan professional network dalam satu sistem yang terintegrasi. Visi jangka panjang adalah menjadikan 
+                Rafael sebagai rujukan utama untuk career development pelaut di Indonesia dan global.
+            </p>
+        </div>
+
+        <div class="bg-gradient-to-br from-[#1E2937] to-[#111827] border border-[#F59E0B] rounded-2xl p-8">
+            <h2 class="text-2xl font-bold text-[#F59E0B] mb-4 text-center">Philosophy</h2>
+            <p class="text-center italic text-[#9CA3AF] mb-6">
+                "Membangun sistem, bukan hanya produk. Mendokumentasikan proses, bukan hanya hasil. 
+                Menciptakan dampak jangka panjang, bukan sekadar keuntungan jangka pendek."
+            </p>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="text-center">
+                    <div class="text-3xl mb-2">🏭</div>
+                    <p class="text-sm font-semibold text-white">Factory Mindset</p>
+                    <p class="text-xs text-[#9CA3AF]">Sistem produksi yang repeatable</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl mb-2">📚</div>
+                    <p class="text-sm font-semibold text-white">Documentation First</p>
+                    <p class="text-xs text-[#9CA3AF]">SOP sebagai fondasi kualitas</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl mb-2">🌏</div>
+                    <p class="text-sm font-semibold text-white">Global Impact</p>
+                    <p class="text-xs text-[#9CA3AF]">Produk yang layak pasar internasional</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-[#0A1929] border-t border-[#374151] mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center">
+            <p class="text-[#9CA3AF] text-sm">
+                Disusun dan dibangun oleh <span class="text-[#F59E0B] font-semibold">Rafael Sukirno, CE</span>
+            </p>
+            <p class="text-[#6B7280] text-xs mt-2">
+                © 2026 Rafael Ebook Factory. Maritime Knowledge Industry & AI Production System.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script>
+function showPage(pageId) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    
+    // Show selected page
+    document.getElementById(pageId).classList.add('active');
+    
+    // Update active nav link
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-page') === pageId) {
+            link.classList.add('active');
+        }
+    });
+    
+    // Close mobile menu
+    document.getElementById('mobileMenu').classList.remove('show');
+    
+    // Scroll to top
+    window.scrollTo(0, 0);
+}
+
+function toggleMobile() {
+    document.getElementById('mobileMenu').classList.toggle('show');
+}
+
+function copyText(elementId) {
+    const element = document.getElementById(elementId);
+    const text = element.textContent;
+    
+    navigator.clipboard.writeText(text).then(() => {
+        alert('Prompt berhasil dicopy!');
+    }).catch(err => {
+        console.error('Failed to copy:', err);
+    });
+}
+
+// Set home as default active page
+document.addEventListener('DOMContentLoaded', function() {
+    showPage('home');
+});
+</script>
+
+</body>
+</html> gap-6">
+            <div class="industrial-panel">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xl font-bold text-white">STEP 1</h3>
+                    <button onclick="copyText('step1')" class="text-[#F59E0B] text-sm hover:underline">Copy</button>
+                </div>
+                <h4 class="text-[#F59E0B] font-semibold mb-2">Market & Title Lock</h4>
+                <div class="bg-black/40 rounded p-3 font-mono text-xs text-[#9CA3AF] max-h-40 overflow-y-auto" id="step1">Kamu bekerja di bawah sistem:
+RAFAEL RAJA EBOOK FACTORY – Maritime Knowledge Industry.
+
+Tugas kamu hanya STEP 1: MARKET & TITLE LOCK.
+
+Buatkan:
+1. Judul ebook
+2. Target pembaca
+3. Masalah utama
+4. Dampak jika diabaikan
+5. Transformasi hidup
+6. Posisi ebook di ekosistem Rafael</div>
+            </div>
+
+            <div class="industrial-panel">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xl font-bold text-white">STEP 2</h3>
+                    <button onclick="copyText('step2')" class="text-[#F59E0B] text-sm hover:underline">Copy</button>
+                </div>
+                <h4 class="text-[#F59E0B] font-semibold mb-2">Product DNA Card</h4>
+                <div class="bg-black/40 rounded p-3 font-mono text-xs text-[#9CA3AF] max-h-40 overflow-y-auto" id="step2">Gunakan hasil STEP 1.
+
+Susun PRODUCT DNA CARD berisi:
+- Identitas ebook
+- Masalah inti
+- Janji perubahan
+- Nilai utama
+- Peran strategis
+- Arah scaling
+- Batasan konten</div>
+            </div>
+
+            <div class="industrial-panel">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xl font-bold text-white">STEP 3</h3>
+                    <button onclick="copyText('step3')" class="text-[#F59E0B] text-sm hover:underline">Copy</button>
+                </div>
+                <h4 class="text-[#F59E0B] font-semibold mb-2">Master Blueprint</h4>
+                <div class="bg-black/40 rounded p-3 font-mono text-xs text-[#9CA3AF] max-h-40 overflow-y-auto" id="step3">Gunakan PRODUCT DNA CARD.
+
+Rancang:
+- Struktur PART
+- Daftar BAB
+- Fungsi tiap bab
+- Alur transformasi pembaca
+- Roadmap emosi & karier</div>
+            </div>
+
+            <div class="industrial-panel">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xl font-bold text-white">STEP 4</h3>
+                    <button onclick="copyText('step4')" class="text-[#F59E0B] text-sm hover:underline">Copy</button>
+                </div>
+                <h4 class="text-[#F59E0B] font-semibold mb-2">Mode Produksi Bab</h4>
+                <div class="bg-black/40 rounded p-3 font-mono text-xs text-[#9CA3AF] max-h-40 overflow-y-auto" id="step4">MODE PRODUKSI AKTIF – RAFAEL RAJA EBOOK FACTORY
+
+Tulis BAB X: "....."
+
+Ikuti FORMAT BAB WAJIB.</div>
+            </div>
+
+            <div class="industrial-panel">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xl font-bold text-white">STEP 5</h3>
+                    <button onclick="copyText('step5')" class="text-[#F59E0B] text-sm hover:underline">Copy</button>
+                </div>
+                <h4 class="text-[#F59E0B] font-semibold mb-2">Quality Control</h4>
+                <div class="bg-black/40 rounded p-3 font-mono text-xs text-[#9CA3AF] max-h-40 overflow-y-auto" id="step5">QUALITY CONTROL BAB:
+
+Nilai:
+1. Realita pelaut
+2. Logika industri
+3. Manfaat praktis
+4. Emosi & relevansi
+5. Kelayakan jual
+
+Putuskan:
+LAYAK / REVISI / ULANG TOTAL</div>
+            </div>
+
+            <div class="industrial-panel">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xl font-bold text-white">STEP 6</h3>
+                    <button onclick="copyText('step6')" class="text-[#F59E0B] text-sm hover:underline">Copy</button>
+                </div>
+                <h4 class="text-[#F59E0B] font-semibold mb-2">Product Packaging</h4>
+                <div class="bg-black/40 rounded p-3 font-mono text-xs text-[#9CA3AF] max-h-40 overflow-y-auto" id="step6">Gunakan ebook lengkap.
+
+Buatkan:
+- Narasi brand ebook
+- 5 manfaat utama
+- 5 kutipan keras
+- 5 janji transformasi
+- Arah pengembangan produk lanjutan</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PRODUKSI PAGE -->
+<div id="produksi" class="page py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">PUSAT PRODUKSI</h1>
+            <p class="text-xl text-[#9CA3AF]">Alur Produksi & Blueprint System</p>
+        </div>
+
+        <div class="industrial-panel">
+            <h2 class="text-2xl font-bold text-white mb-6">Production Pipeline</h2>
+            <div class="space-y-4">
+                <div class="bg-[#1E2937] p-4 rounded-lg border-l-4 border-green-500">
+                    <h3 class="text-white font-bold">Step 1: Market & Title Lock</h3>
+                    <p class="text-[#9CA3AF] text-sm">Identifikasi pasar dan kunci judul</p>
+                </div>
+                <div class="bg-[#1E2937] p-4 rounded-lg border-l-4 border-green-500">
+                    <h3 class="text-white font-bold">Step 2: Product DNA Card</h3>
+                    <p class="text-[#9CA3AF] text-sm">Rancang identitas produk</p>
+                </div>
+                <div class="bg-[#1E2937] p-4 rounded-lg border-l-4 border-green-500">
+                    <h3 class="text-white font-bold">Step 3: Master Blueprint</h3>
+                    <p class="text-[#9CA3AF] text-sm">Susun struktur lengkap</p>
+                </div>
+                <div class="bg-[#1E2937] p-4 rounded-lg border-l-4 border-[#F59E0B]">
+                    <h3 class="text-white font-bold">Step 4: Mode Produksi Bab</h3>
+                    <p class="text-[#9CA3AF] text-sm">Tulis konten per bab</p>
+                </div>
+                <div class="bg-[#1E2937] p-4 rounded-lg border-l-4 border-[#6B7280]">
+                    <h3 class="text-white font-bold">Step 5: Quality Control</h3>
+                    <p class="text-[#9CA3AF] text-sm">Validasi & QC setiap bab</p>
+                </div>
+                <div class="bg-[#1E2937] p-4 rounded-lg border-l-4 border-[#6B7280]">
+                    <h3 class="text-white font-bold">Step 6: Product Packaging</h3>
+                    <p class="text-[#9CA3AF] text-sm">Finalisasi & packaging</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI COMMAND PAGE -->
+<div id="ai" class="page py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">AI COMMAND CENTER</h1>
+            <p class="text-xl text-[#9CA3AF]">Prompt Library & Control System</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="industrial-panel">
+                <h3 class="text-white font-bold mb-3">Mode Produksi Lengkap</h3>
+                <p class="text-[#9CA3AF] text-sm mb-3">Prompt utama untuk memulai mode produksi ebook</p>
+                <button onclick="copyText('modeProduksi')" class="bg-[#F59E0B] hover:bg-[#D97706] text-[#0A1929] font-semibold py-2 px-4 rounded-lg w-full">
+                    Copy Prompt
+                </button>
+            </div>
+
+            <div class="industrial-panel">
+                <h3 class="text-white font-bold mb-3">Quality Control Bab</h3>
+                <p class="text-[#9CA3AF] text-sm mb-3">Evaluasi kualitas bab yang sudah ditulis</p>
+                <button onclick="copyText('step5')" class="bg-[#F59E0B] hover:bg-[#D97706] text-[#0A1929] font-semibold py-2 px-4 rounded-lg w-full">
+                    Copy Prompt
+                </button>
+            </div>
+
+            <div class="industrial-panel">
+                <h3 class="text-white font-bold mb-3">Generate Studi Kasus</h3>
+                <p class="text-[#9CA3AF] text-sm mb-3">Buat studi kasus yang logis dan realistis</p>
+                <button onclick="alert('Prompt tersedia di Kitab Pabrik')" class="bg-[#F59E0B] hover:bg-[#D97706] text-[#0A1929] font-semibold py-2 px-4 rounded-lg w-full">
+                    Copy Prompt
+                </button>
+            </div>
+
+            <div class="industrial-panel">
+                <h3 class="text-white font-bold mb-3">Narasi Brand Ebook</h3>
+                <p class="text-[#9CA3AF] text-sm mb-3">Buat narasi brand untuk marketing</p>
+                <button onclick="alert('Prompt tersedia di Kitab Pabrik')" class="bg-[#F59E0B] hover:bg-[#D97706] text-[#0A1929] font-semibold py-2 px-4 rounded-lg w-full">
+                    Copy Prompt
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PRODUK PAGE -->
+<div id="produk" class="page py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">PRODUK EBOOK</h1>
+            <p class="text-xl text-[#9CA3AF]">Maritime Knowledge Products</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3
